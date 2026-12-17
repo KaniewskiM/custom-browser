@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ustawienia Przeglądarki</title>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="settings-container">
+    <header class="settings-header">
+      <div class="header-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Ustawienia</h1>
+        <p class="subtitle">Dostosuj swoją przeglądarkę pod własne preferencje</p>
+      </div>
+    </header>
+
+    <!-- Sekcja: Wyszukiwanie -->
+    <div class="settings-card">
+      <div class="card-title">Wyszukiwanie i Adresy</div>
+      
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Domyślna wyszukiwarka</div>
+          <div class="setting-desc">Silnik używany do zapytań z paska adresu (Omnibox).</div>
+        </div>
+        <select id="select-engine" class="custom-select">
+          <option value="google">Google</option>
+          <option value="duckduckgo">DuckDuckGo (Prywatna)</option>
+          <option value="brave">Brave Search</option>
+          <option value="bing">Microsoft Bing</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Strona startowa / domowa</div>
+          <div class="setting-desc">Adres otwierany przyciskiem Home lub w nowej karcie.</div>
+        </div>
+        <input type="text" id="input-homepage" class="custom-input" placeholder="browser://newtab lub https://...">
+      </div>
+    </div>
+
+    <!-- Sekcja: Prywatność i Ochrona -->
+    <div class="settings-card">
+      <div class="card-title">Prywatność i Bezpieczeństwo</div>
+      
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Wbudowany AdBlocker & Anty-tracker</div>
+          <div class="setting-desc">Automatycznie blokuje sieci reklamowe, skrypty śledzące i telemetrię.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-adblock" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">TikTok: Odtwarzanie w tle (Nie zatrzymuj filmu)</div>
+          <div class="setting-desc">Zapobiega pauzowaniu filmów na TikToku po przełączeniu karty, zminimalizowaniu okna lub kliknięciu w inne miejsce.</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-tiktok" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Sekcja: Informacje o przeglądarce -->
+    <div class="settings-card">
+      <div class="card-title">Informacje o Systemie</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-name">Silnik</span>
+          <span class="info-val">Chromium 130</span>
+        </div>
+        <div class="info-item">
+          <span class="info-name">Wersja JS</span>
+          <span class="info-val">V8 Engine</span>
+        </div>
+        <div class="info-item">
+          <span class="info-name">Architektura</span>
+          <span class="info-val">Electron + Node.js 24</span>
+        </div>
+        <div class="info-item">
+          <span class="info-name">Twoje UI</span>
+          <span class="info-val">Wersja 1.0.0 (Klasyczny układ)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="save-bar">
+      <button id="btn-save" class="btn-primary">Zapisz zmiany</button>
+      <span id="save-feedback" class="feedback-msg">Zapisano pomyślnie!</span>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

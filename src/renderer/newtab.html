@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nowa Karta</title>
+  <link rel="stylesheet" href="newtab.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <main class="newtab-content">
+    <!-- Zegar i powitanie -->
+    <header class="hero-section">
+      <div id="clock" class="digital-clock">12:00</div>
+      <div id="date" class="date-display">Środa, 7 października</div>
+      <div id="greeting" class="greeting-text">Witaj w swojej przeglądarce</div>
+    </header>
+
+    <!-- Wyszukiwarka na środku -->
+    <div class="search-box-container">
+      <form id="search-form" class="search-form">
+        <div class="search-engine-icon" id="search-engine-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <input type="text" id="search-input" placeholder="Wyszukaj w sieci lub wpisz adres..." autofocus autocomplete="off" spellcheck="false">
+        <button type="submit" class="search-submit-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Szybkie kafelki (Speed Dial) -->
+    <section class="speed-dial-section">
+      <div class="speed-dial-grid" id="speed-dial-grid">
+        <!-- Generowane przez JS -->
+      </div>
+    </section>
+
+    <!-- Modal: Dodaj Własny Skrót -->
+    <div class="modal-overlay" id="add-modal" style="display: none;">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Dodaj własny skrót</h3>
+          <button type="button" class="modal-close" id="btn-close-modal">×</button>
+        </div>
+        <form id="form-add-shortcut">
+          <div class="form-group">
+            <label for="input-shortcut-name">Nazwa</label>
+            <input type="text" id="input-shortcut-name" placeholder="np. Wykop, Reddit, Netflix" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="input-shortcut-url">Adres URL</label>
+            <input type="text" id="input-shortcut-url" placeholder="https://..." autocomplete="off" required>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="btn-cancel-modal">Anuluj</button>
+            <button type="submit" class="btn-confirm">Dodaj</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+user-data/
+*.log
+browser_config.json
+scripts/Apps_*
+scripts/Session_*
+scripts/session.bak
+scripts/temp_history.db

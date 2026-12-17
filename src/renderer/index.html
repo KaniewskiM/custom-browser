@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Przeglądarka</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="browser-chrome">
+    <!-- Pasek Kart (Górny) -->
+    <div id="tab-strip-row">
+      <div id="tabs-container">
+        <!-- Karty będą renderowane dynamicznie przez app.js -->
+      </div>
+      <button id="btn-new-tab" class="chrome-btn" title="Nowa karta (Ctrl+T)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+
+      <div class="drag-spacer"></div>
+
+      <!-- Kontrolki okna (Windows) -->
+      <div id="window-controls">
+        <button id="btn-win-min" class="win-btn" title="Minimalizuj">
+          <svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-win-max" class="win-btn" title="Maksymalizuj">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"><rect x="0.5" y="0.5" width="9" height="9"/></svg>
+        </button>
+        <button id="btn-win-close" class="win-btn close" title="Zamknij">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.2">
+            <line x1="0" y1="0" x2="10" y2="10"/>
+            <line x1="10" y1="0" x2="0" y2="10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pasek Nawigacji (Navbar) -->
+    <div id="navbar">
+      <div class="nav-buttons">
+        <button id="btn-back" class="nav-btn" title="Wstecz (Alt+Left)" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button id="btn-forward" class="nav-btn" title="Dalej (Alt+Right)" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button id="btn-reload" class="nav-btn" title="Odśwież (Ctrl+R)">
+          <svg id="icon-reload" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+        <button id="btn-home" class="nav-btn" title="Strona domowa">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Omnibox (Pasek adresu) -->
+      <div id="omnibox-wrapper">
+        <div id="security-badge" title="Status połączenia">
+          <svg id="icon-security-lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <input type="text" id="omnibox-input" placeholder="Wpisz adres URL lub szukaj w Google..." spellcheck="false" autocomplete="off">
+        <button id="btn-star-bookmark" class="omnibox-action-btn" title="Dodaj do zakładek">
+          <svg id="icon-star" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dodatkowe akcje nawigacji -->
+      <div class="nav-actions">
+        <!-- Przycisk tarczy AdBlock -->
+        <button id="btn-shield" class="nav-btn shield-btn" title="Ochrona AdBlock & Tracker">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span id="badge-blocked-count" class="badge">0</span>
+        </button>
+
+        <!-- Przycisk TikTok: Ciągłe odtwarzanie bez pauzowania -->
+        <button id="btn-tiktok" class="nav-btn tiktok-btn" title="TikTok: Nie zatrzymuj filmów w tle (Kliknij aby włączyć/wyłączyć)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743 2.89 2.89 0 0 1 2.314-4.639c.314 0 .619.05 1.013.155V9.414c-.332-.047-.674-.072-1.013-.072C5.932 9.342 3 12.274 3 15.885c0 3.61 2.932 6.543 6.545 6.543 3.513 0 6.38-2.775 6.536-6.242V8.337a8.163 8.163 0 0 0 4.508 1.34V6.232a4.84 4.84 0 0 1-1-.002v.456z"/>
+          </svg>
+          <span class="tiktok-badge-dot"></span>
+        </button>
+
+        <!-- Przycisk Messenger (Mini Chat) -->
+        <button id="btn-messenger" class="nav-btn messenger-btn" title="Messenger (Mini Chat)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.923 1.508 5.485 3.824 7.114v3.627l3.488-1.921c.854.237 1.758.364 2.688.364 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.093 12.35l-2.82-3.003-5.48 3.003 6.035-6.398 2.894 3.003 5.405-3.003-6.034 6.398z"/>
+          </svg>
+          <span id="badge-messenger" class="badge hidden"></span>
+        </button>
+
+        <!-- Przycisk DevTools -->
+        <button id="btn-devtools" class="nav-btn" title="Narzędzia deweloperskie (F12)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </button>
+
+        <!-- Przycisk Historii -->
+        <button id="btn-history" class="nav-btn" title="Historia przeglądania (Ctrl+H)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </button>
+
+        <!-- Przycisk Haseł -->
+        <button id="btn-passwords" class="nav-btn" title="Menedżer haseł">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+
+        <!-- Przycisk Ustawień -->
+        <button id="btn-settings" class="nav-btn" title="Ustawienia (Ctrl+,)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pasek Zakładek (Opcjonalny / Szybki dostęp) -->
+    <div id="bookmarks-bar">
+      <!-- Zakładki wstrzykiwane przez app.js -->
+    </div>
+
+    <!-- Popup AdBlock -->
+    <div id="adblock-popup" class="dropdown-popup hidden">
+      <div class="popup-header">
+        <div class="popup-title-group">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span class="popup-title">Ochrona AdBlock</span>
+        </div>
+        <label class="toggle-switch-mini">
+          <input type="checkbox" id="popup-adblock-toggle" checked>
+          <span class="slider-mini"></span>
+        </label>
+      </div>
+      <div class="popup-body">
+        <div class="popup-stat-box">
+          <div class="stat-number" id="popup-blocked-count">0</div>
+          <div class="stat-label">Zablokowanych reklam i trackerów</div>
+        </div>
+        <div class="popup-actions">
+          <button id="btn-popup-reset-stats" class="popup-action-btn">Zresetuj licznik</button>
+          <button id="btn-popup-open-settings" class="popup-action-btn">Ustawienia</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kontener powiadomień Toast -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+
+  <!-- ===== MODAL: Nowy folder ===== -->
+  <div id="modal-new-folder" class="bm-modal-overlay hidden">
+    <div class="bm-modal">
+      <div class="bm-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Nowy folder zakładek</span>
+        <button class="bm-modal-close" data-modal="modal-new-folder">✕</button>
+      </div>
+      <div class="bm-modal-body">
+        <label class="bm-label">Nazwa folderu</label>
+        <input id="input-folder-name" class="bm-input" type="text" placeholder="np. Praca, Nauka, Rozrywka..." maxlength="60">
+      </div>
+      <div class="bm-modal-footer">
+        <button class="bm-btn-cancel" data-modal="modal-new-folder">Anuluj</button>
+        <button id="btn-confirm-new-folder" class="bm-btn-primary">Utwórz folder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Edytuj zakładkę / folder ===== -->
+  <div id="modal-edit-bm" class="bm-modal-overlay hidden">
+    <div class="bm-modal">
+      <div class="bm-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span id="modal-edit-bm-title">Edytuj zakładkę</span>
+        <button class="bm-modal-close" data-modal="modal-edit-bm">✕</button>
+      </div>
+      <div class="bm-modal-body">
+        <input type="hidden" id="edit-bm-id">
+        <label class="bm-label">Nazwa</label>
+        <input id="edit-bm-name" class="bm-input" type="text" placeholder="Nazwa" maxlength="80">
+        <label class="bm-label" id="edit-bm-url-label" style="margin-top:12px">URL</label>
+        <input id="edit-bm-url" class="bm-input" type="text" placeholder="https://...">
+        <label class="bm-label" style="margin-top:12px">Przenieś do folderu</label>
+        <select id="edit-bm-folder" class="bm-select">
+          <option value="">— Pasek zakładek (root) —</option>
+        </select>
+      </div>
+      <div class="bm-modal-footer">
+        <button id="btn-delete-bm" class="bm-btn-danger">Usuń</button>
+        <button class="bm-btn-cancel" data-modal="modal-edit-bm">Anuluj</button>
+        <button id="btn-confirm-edit-bm" class="bm-btn-primary">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Zawartość folderu (podgląd + zarządzanie) ===== -->
+  <div id="modal-folder-view" class="bm-modal-overlay hidden">
+    <div class="bm-modal bm-modal--wide">
+      <div class="bm-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span id="folder-view-title">Folder</span>
+        <button class="bm-modal-close" data-modal="modal-folder-view">✕</button>
+      </div>
+      <div class="bm-modal-body">
+        <div id="folder-view-list" class="bm-folder-list"></div>
+        <div id="folder-view-empty" class="bm-folder-empty hidden">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <p>Folder jest pusty</p>
+          <p class="bm-hint">Przeciągnij tutaj zakładki lub kliknij ✏️ przy zakładce by ją przenieść</p>
+        </div>
+      </div>
+      <div class="bm-modal-footer">
+        <input type="hidden" id="folder-view-id">
+        <button id="btn-rename-folder" class="bm-btn-secondary">Zmień nazwę folderu</button>
+        <button id="btn-delete-folder" class="bm-btn-danger">Usuń folder</button>
+        <button class="bm-btn-cancel" data-modal="modal-folder-view">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Kontekstowe menu zakładki ===== -->
+  <div id="bm-context-menu" class="bm-ctx-menu hidden">
+    <div class="bm-ctx-item" id="ctx-open">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Otwórz
+    </div>
+    <div class="bm-ctx-item" id="ctx-open-new-tab">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Otwórz w nowej karcie
+    </div>
+    <div class="bm-ctx-separator"></div>
+    <div class="bm-ctx-item" id="ctx-edit">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edytuj / Przenieś
+    </div>
+    <div class="bm-ctx-item bm-ctx-danger" id="ctx-delete">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+      Usuń zakładkę
+    </div>
+  </div>
+
+  <!-- ===== Kontekstowe menu folderu ===== -->
+  <div id="bm-folder-context-menu" class="bm-ctx-menu hidden">
+    <div class="bm-ctx-item" id="ctx-folder-open">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Otwórz folder
+    </div>
+    <div class="bm-ctx-item" id="ctx-folder-rename">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Zmień nazwę
+    </div>
+    <div class="bm-ctx-separator"></div>
+    <div class="bm-ctx-item bm-ctx-danger" id="ctx-folder-delete">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      Usuń folder (i zawartość)
+    </div>
+  </div>
+
+  <!-- Przycisk "Nowy folder" na pasku zakładek — wstrzykiwany przez app.js -->
+  <script src="app.js"></script>
+</body>
+</html>

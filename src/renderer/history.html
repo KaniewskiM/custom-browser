@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historia Przeglądania</title>
+  <link rel="stylesheet" href="history.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="history-container">
+    <header class="history-header">
+      <div class="header-left">
+        <div class="header-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>Historia</h1>
+          <p class="subtitle" id="history-count">Ładowanie wpisów...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-sync-chrome" class="btn-secondary" title="Pobierz ponownie najnowszą historię z Chrome">
+          🔄 Synchronizuj z Chrome
+        </button>
+        <button id="btn-clear-history" class="btn-danger">
+          Wyczyść historię
+        </button>
+      </div>
+    </header>
+
+    <!-- Pasek wyszukiwania historii -->
+    <div class="search-bar-wrapper">
+      <input type="text" id="input-search-history" placeholder="Szukaj w historii (wpisz nazwę lub link)...">
+    </div>
+
+    <!-- Lista wpisów -->
+    <div class="history-list" id="history-list">
+      <!-- Wpisy generowane dynamicznie -->
+    </div>
+  </div>
+
+  <script src="history.js"></script>
+</body>
+</html>
