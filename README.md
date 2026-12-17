@@ -1,55 +1,59 @@
-﻿# PrzeglÄ…darka
+# Przegladarka
 
-Lekka przeglÄ…darka desktopowa zbudowana na Electronie i silniku Chromium. Projekt udostÄ™pnia wĹ‚asny pasek kart i adresu, stronÄ™ nowej karty, zakĹ‚adki oraz ustawienia prywatnoĹ›ci.
+Lekka przegladarka desktopowa zbudowana na Electronie i silniku Chromium. Projekt udostepnia wlasny pasek kart i adresu, strone nowej karty, zakladki oraz ustawienia prywatnosci.
 
 ## Zrzuty ekranu
 
-![Okno przeglÄ…darki ze stronÄ… Google](screenshots/browser-google.png)
+![Okno przegladarki ze strona Google](screenshots/browser-google.png)
 ![Widok strony Messenger w karcie](screenshots/browser-messenger.png)
-![Ustawienia przeglÄ…darki](screenshots/browser-settings.png)
+![Ustawienia przegladarki](screenshots/browser-settings.png)
 
 ## Funkcje
 
-- Karty, nawigacja wstecz/dalej, odĹ›wieĹĽanie i pasek adresu.
+- Karty, nawigacja wstecz/dalej, odswiezanie i pasek adresu.
 - Wbudowana strona nowej karty i konfigurowalna strona startowa.
-- WybĂłr domyĹ›lnej wyszukiwarki (Google, DuckDuckGo, Brave i Bing).
-- ZakĹ‚adki oraz pasek zakĹ‚adek.
+- Wybor domyslnej wyszukiwarki (Google, DuckDuckGo, Brave i Bing).
+- Zakladki oraz pasek zakladek.
 - Opcjonalny AdBlocker oparty na @ghostery/adblocker-electron.
-- Ustawienia wyglÄ…du i zachowania TikToka w tle.
-- Chromium dostarczany przez Electron.
+- Ustawienia wygladu i zachowania TikToka w tle.
+- Silnik Chromium dostarczany przez Electron.
 
 ## Wymagania
 
 - Windows 10/11.
 - Node.js i npm.
-- PoĹ‚Ä…czenie z internetem przy pierwszym uruchomieniu, aby pobraÄ‡ zaleĹĽnoĹ›ci.
+- Polaczenie z internetem przy pierwszym uruchomieniu, aby pobrac zaleznosci.
 
 ## Uruchomienie
 
-Uruchom start.bat. Skrypt sprawdza Node.js/npm, instaluje zaleĹĽnoĹ›ci przez npm ci, jeĹ›li brakuje lokalnego Electrona, a nastÄ™pnie uruchamia aplikacjÄ™.
+Uruchom `start.bat`. Skrypt sprawdza Node.js i npm, instaluje zaleznosci przez `npm ci`, jesli brakuje lokalnego Electrona, a nastepnie uruchamia aplikacje.
 
-MoĹĽna teĹĽ uĹĽyÄ‡ terminala:
+Mozna tez uzyc terminala w katalogu projektu:
 
-    npm ci
-    npm start
+```powershell
+npm ci
+npm start
+```
 
-## Dane uĹĽytkownika i prywatnoĹ›Ä‡
+## Dane uzytkownika i prywatnosc
 
-Konfiguracja (ustawienia, zakĹ‚adki i historia) jest zapisywana lokalnie w katalogu danych aplikacji Electron uĹĽytkownika. Nie jest wysyĹ‚ana do tego repozytorium. Lokalny browser_config.json, zrzuty sesji, dane historii i node_modules sÄ… wykluczone przez .gitignore.
+Konfiguracja (ustawienia, zakladki i historia) jest zapisywana lokalnie w katalogu danych aplikacji Electron uzytkownika. Nie jest wysylana do tego repozytorium. Lokalny `browser_config.json`, zrzuty sesji, dane historii i `node_modules` sa wykluczone przez `.gitignore`.
 
-Otwierane strony mogÄ… otrzymywaÄ‡ dane zgodnie z wĹ‚asnymi politykami prywatnoĹ›ci. AdBlocker ogranicza czÄ™Ĺ›Ä‡ reklam i trackerĂłw, ale nie gwarantuje peĹ‚nej anonimowoĹ›ci ani ochrony przed wszystkimi zagroĹĽeniami.
+Otwierane strony moga otrzymywac dane zgodnie z wlasnymi politykami prywatnosci. AdBlocker ogranicza czesc reklam i trackerow, ale nie gwarantuje pelnej anonimowosci ani ochrony przed wszystkimi zagrozeniami.
 
-## Struktura
+## Struktura projektu
 
-- src/main/ â€” proces gĹ‚Ăłwny Electron, konfiguracja i karty.
-- src/renderer/ â€” interfejs przeglÄ…darki.
-- scripts/ â€” pomocnicze skrypty ĹşrĂłdĹ‚owe.
-- screenshots/ â€” zrzuty interfejsu.
+- `src/main/` â€” proces glowny Electron, konfiguracja i karty.
+- `src/renderer/` â€” interfejs przegladarki.
+- `scripts/` â€” pomocnicze skrypty zrodlowe.
+- `screenshots/` â€” zrzuty interfejsu uzyte w tym README.
 
-## RozwiÄ…zywanie problemĂłw
+## Rozwiazywanie problemow
 
-JeĹ›li skrypt zgĹ‚asza brak Node.js/npm, zainstaluj Node.js i uruchom go ponownie. JeĹ›li instalacja siÄ™ nie powiedzie, sprawdĹş poĹ‚Ä…czenie z internetem i wykonaj npm ci w katalogu projektu. BĹ‚Ä™dy moĹĽna diagnozowaÄ‡ poleceniem npm start.
+- Jesli `start.bat` zglasza brak Node.js lub npm, zainstaluj Node.js i uruchom skrypt ponownie.
+- Jesli instalacja zaleznosci sie nie powiedzie, sprawdz polaczenie z internetem i wykonaj `npm ci` w katalogu projektu.
+- Bledy uruchomienia mozna sprawdzic, uruchamiajac `npm start` z terminala.
 
 ## Licencja
 
-Projekt deklaruje licencjÄ™ MIT w package.json.
+Projekt deklaruje licencje MIT w `package.json`.
